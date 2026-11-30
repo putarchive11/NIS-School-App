@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabawi Islamic School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&family=Lobster&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Tema diambil dari nabawiislamicschool.sch.id: biru langit #069aff untuk blok utama, cyan #00a2e9 untuk nav/footer,
+     navy #1b3f8f untuk judul kartu & badge, hijau #1dbc33 untuk tombol aksi (Admission), oranye #f65f13 dari bulan sabit logo.
+     Layout: sidebar kiri (desktop) / tab bar bawah (ponsel), konten satu kolom maks 1080px */
+  --bg:#f3f8fd; --surface:#ffffff; --ink:#333333; --muted:#6b7a8c; --line:#dbe7f3;
+  --brand:#069aff; --brand-ink:#ffffff; --brand-soft:#e3f2ff; --brand-deep:#00a2e9; --navy:#1b3f8f; --navy-soft:#e8eefb;
+  --gold:#f65f13; --gold-soft:#feece2; --cta:#1dbc33; --cta-ink:#ffffff;
+  --good:#1dbc33; --warn:#f0a500; --bad:#e23b2e; --info:#0074ff;
+  --display:'Montserrat','Poppins',system-ui,sans-serif; --body:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif; --script:'Lobster',cursive; --arab:'KFGQPC Uthman Taha Naskh','Amiri',serif;
+  --r:12px; --shadow:0 1px 2px rgba(6,154,255,.08),0 10px 26px -14px rgba(6,154,255,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-family:var(--display);font-weight:700;line-height:1.2;color:var(--navy)}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.arab{font-family:var(--arab);direction:rtl;font-size:1.35em;line-height:1.9}
+.hidden{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* ---------- LOGIN ---------- */
+#login{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;background:var(--brand)}
+.site-nav{background:var(--brand-deep);display:flex;justify-content:center;gap:4px 22px;flex-wrap:wrap;padding:14px 16px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:#fff}
+.site-nav span{opacity:.92}.site-nav span.on{color:var(--navy)}
+.login-wrap{display:grid;place-items:center;padding:28px 16px;gap:22px;align-content:center}
+.hero-text{text-align:center;color:#fff;max-width:640px;display:grid;gap:8px}
+.hero-text h1{color:#fff;font-size:30px;font-weight:800;letter-spacing:.3px;text-shadow:0 2px 6px rgba(0,0,0,.18)}
+.hero-text p{font-size:15px;text-shadow:0 1px 3px rgba(0,0,0,.18)}
+.hero-text .motto{font-family:var(--script);font-size:22px;color:#fff}
+.site-footer{background:var(--brand-deep);color:#fff;text-align:center;padding:16px;display:grid;gap:4px;font-size:13px}
+.site-footer b{font-family:var(--script);font-size:22px;font-weight:400;letter-spacing:.3px}
+.site-footer .copy{background:#9adaf6;color:var(--ink);margin:10px -16px -16px;padding:10px}
+.login-card{width:100%;max-width:440px;background:var(--surface);border:0;border-radius:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.45);padding:30px 28px;display:grid;gap:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:46px;height:46px;flex:none;display:grid;place-items:center}.logo-mark svg{width:46px;height:46px}
+.logo-name{font-family:var(--display);font-weight:800;color:var(--brand-deep);line-height:1;letter-spacing:.2px}.logo-name small{display:block;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand-deep);font-weight:700;margin-top:2px}
+.logo small{display:block;color:var(--muted);font-size:12px}
+.login-card .arab{text-align:center;color:var(--navy);font-size:22px;margin-top:-4px}
+.field{display:grid;gap:6px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;border:1px solid transparent;transition:transform .08s ease,filter .12s}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--cta);color:var(--cta-ink)}
+.btn-ghost{background:transparent;border-color:var(--line)}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.demo-accounts{display:grid;gap:8px}
+.demo-accounts .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
+.demo-accounts .acct:hover{background:var(--brand-soft);border-color:var(--brand)}
+.acct b{display:block;font-size:14px}.acct span{font-size:12px;color:var(--muted)}
+.err{color:var(--bad);font-size:13px}
+
+/* ---------- APP SHELL ---------- */
+#app{height:100%;display:grid;grid-template-columns:240px 1fr}
+.side{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:16px;position:sticky;top:0;height:100vh;overflow:auto}
+.nav{display:grid;gap:3px}
+.nav button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-align:left;font-weight:500;color:var(--muted)}
+.nav button svg{width:18px;height:18px;flex:none}
+.nav button.active{background:var(--brand);color:#fff;font-weight:600}
+.nav button:hover:not(.active){background:var(--bg)}
+.user-box{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--navy-soft);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.user-row{display:flex;align-items:center;gap:10px}
+.user-row b{display:block;font-size:14px}.user-row span{font-size:12px;color:var(--muted)}
+.main{min-width:0;overflow:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px 14px;flex-wrap:wrap;background:var(--brand);color:#fff}
+.topbar h1{color:#fff;font-size:24px}.topbar .crumb{color:rgba(255,255,255,.85)}.topbar .muted{color:rgba(255,255,255,.85)}.topbar .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.topbar .crumb{font-size:13px;color:rgba(255,255,255,.88)}
+.content{padding:18px 24px 90px;max-width:1080px;display:grid;gap:18px}
+.tabbar{display:none}
+
+/* ---------- COMPONENTS ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{display:grid;gap:4px}
+.tile .v{font-size:26px;font-weight:800;font-family:var(--display);color:var(--navy)}
+.tile .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.pill.good{color:var(--good);border-color:transparent;background:color-mix(in srgb,var(--good) 14%,transparent)}
+.pill.warn{color:var(--warn);border-color:transparent;background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.pill.bad{color:var(--bad);border-color:transparent;background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.pill.info{color:var(--info);border-color:transparent;background:color-mix(in srgb,var(--info) 14%,transparent)}
+.pill.brand{color:var(--brand);border-color:transparent;background:var(--brand-soft)}
+.pill.gold{color:var(--gold);border-color:transparent;background:var(--gold-soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);background:var(--surface)}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.date-badge{flex:none;width:52px;text-align:center;border-radius:10px;background:var(--navy);color:#fff;padding:6px 0;line-height:1.1}
+.date-badge b{display:block;font-size:19px;font-family:var(--display)}.date-badge span{font-size:11px;text-transform:uppercase;font-weight:600}
+.item h4{font-family:var(--body);font-size:14px;font-weight:700;margin-bottom:2px}
+.bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.child-switch{display:flex;gap:8px;flex-wrap:wrap}
+.child-btn{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600}
+.child-btn.active{border-color:var(--brand);background:var(--brand);color:#fff}
+.child-btn.active .avatar{background:#fff;color:var(--brand)}.child-btn.active .muted{color:rgba(255,255,255,.85)}
+.child-btn .avatar{width:30px;height:30px;font-size:12px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.stripe{border-left:4px solid var(--line)}
+.stripe.urgent{border-left-color:var(--bad)}.stripe.info{border-left-color:var(--info)}.stripe.good{border-left-color:var(--good)}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:11px;color:var(--muted);text-transform:uppercase;text-align:center;padding:4px 0;font-weight:600}
+.cal .d{min-height:74px;border:1px solid var(--line);border-radius:9px;padding:5px 6px;font-size:12px;display:grid;align-content:start;gap:3px;background:var(--surface)}
+.cal .d.out{opacity:.35}.cal .d.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cal .d .n{font-weight:700;font-size:12px}
+.cal .d.sun .n{color:var(--bad)}
+.ev{font-size:10.5px;line-height:1.25;padding:2px 5px;border-radius:5px;background:var(--brand-soft);color:var(--brand);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev.exam{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.ev.holiday{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.ev.event{background:var(--gold-soft);color:var(--gold)}
+.ev.meet{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* presensi */
+.att{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.att .c{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.att .c.H{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good);border-color:transparent}
+.att .c.S{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn);border-color:transparent}
+.att .c.I{background:color-mix(in srgb,var(--info) 18%,transparent);color:var(--info);border-color:transparent}
+.att .c.A{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad);border-color:transparent}
+.att .c.off{opacity:.3}
+
+/* rapor */
+.rapor-head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.grade-big{font-family:var(--display);font-size:40px;font-weight:600;line-height:1}
+.score-input{width:64px;text-align:right;padding:6px 8px}
+.progress-row{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:13px}
+
+@media (max-width:860px){
+  #app{grid-template-columns:1fr}
+  .site-nav{gap:4px 12px;font-size:11px}
+  .side{display:none}
+  .content{padding:14px 16px 96px}
+  .topbar{padding:14px 16px 12px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5;overflow-x:auto}
+  .tabbar button{flex:1 0 64px;display:grid;justify-items:center;gap:3px;font-size:10.5px;color:var(--muted);padding:6px 2px;border-radius:10px;font-weight:600}
+  .tabbar button svg{width:20px;height:20px}
+  .tabbar button.active{color:var(--brand);background:var(--brand-soft)}
+  .cal .d{min-height:54px}.ev{font-size:9px}
+  .rapor-head{grid-template-columns:1fr}
+  .progress-row{grid-template-columns:110px 1fr 40px}
+}
+@media (max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.tile .v{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login">
+  <div class="site-nav"><span class="on">Beranda</span><span>Berita</span><span>Ekstrakurikuler</span><span>Galeri</span><span>Informasi</span><span>Profil</span><span>Akademis</span><span>Karir</span></div>
+  <div class="login-wrap">
+  <div class="hero-text"><h1>PORTAL WALIMURID & GURU</h1><p>Pantau rapor, kehadiran, kalender akademik, dan kegiatan putra-putri Anda di Nabawi Islamic School. Sekolah Anak Sholih.</p><p class="motto">Bilingual Modern School with Tahfizh Qur’an and Apply Sunnah in Daily Activities</p></div>
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 24m-22 0a22 22 0 1 0 44 0a22 22 0 1 0-44 0zM31 24m-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0z" fill="#f65f13"/></svg></div>
+      <div><div class="logo-name" style="font-size:20px">NABAWI<small>Islamic School</small></div><small class="muted" style="font-size:12px">Portal Sekolah · TA 2026/2027 Semester Ganjil</small></div>
+    </div>
+    <p class="arab">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <div class="field"><label for="u">Nama pengguna</label><input id="u" placeholder="contoh: oemar" required></div>
+    <div class="field"><label for="p">Kata sandi</label><input id="p" type="password" placeholder="Ketik apa saja untuk demo" required></div>
+    <p class="err hidden" id="loginErr">Akun tidak ditemukan. Gunakan salah satu akun demo di bawah.</p>
+    <button class="btn btn-primary" type="submit">Masuk</button>
+    <div>
+      <p class="small muted" style="margin-bottom:8px">Akun demo (klik untuk mengisi):</p>
+      <div class="demo-accounts">
+        <button type="button" class="acct" data-u="oemar"><div><b>oemar</b><span>Walimurid · 2 anak (kelas 1 & 4)</span></div><span class="pill brand">Walimurid</span></button>
+        <button type="button" class="acct" data-u="fauzan"><div><b>fauzan</b><span>Ust. Fauzan · Wali Kelas 4A</span></div><span class="pill gold">Guru</span></button>
+        <button type="button" class="acct" data-u="admin"><div><b>admin</b><span>Tata Usaha NIS</span></div><span class="pill info">Admin</span></button>
+      </div>
+    </div>
+  </form>
+  </div>
+  <div class="site-footer"><b>Nabawi Islamic School</b><span>Yayasan Matahati Nabawi · Jl. Sawo No.24, RW.8, Rawamangun, Pulo Gadung, Jakarta Timur</span><span>Nabawiislamicschool@gmail.com</span><div class="copy">Copyright © 2026 Nabawi Islamic School</div></div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <aside class="side">
+    <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill-rule="evenodd" d="M24 24m-22 0a22 22 0 1 0 44 0a22 22 0 1 0-44 0zM31 24m-16 0a16 16 0 1 0 32 0a16 16 0 1 0-32 0z" fill="#f65f13"/></svg></div><div><div class="logo-name" style="font-size:17px">NABAWI<small>Islamic School</small></div><small class="muted" style="font-size:11px">TA 2026/2027 · Ganjil</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="user-box">
+      <div class="user-row"><div class="avatar" id="avSide"></div><div><b id="nameSide"></b><span id="roleSide"></span></div></div>
+      <button class="btn btn-ghost btn-sm" id="logout1">Keluar</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><div class="crumb" id="crumb"></div><h1 id="pageTitle"></h1></div>
+      <div class="user-row" style="gap:8px"><span class="small muted" id="todayLabel"></span><button class="btn btn-ghost btn-sm" id="logout2">Keluar</button></div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= DATA DEMO ======================= */
+const TODAY = new Date(2026,10,30); // 30 Nov 2026, agar prototipe konsisten
+const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const DOW = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const fmt = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const fmtS = d => `${DOW[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`;
+
+// RNG deterministik agar data acak tetap sama tiap dibuka
+let seed = 20261130; const rnd = () => { seed = (seed*1103515245 + 12345) & 0x7fffffff; return seed/0x7fffffff; };
+const pick = a => a[Math.floor(rnd()*a.length)];
+const between = (a,b) => Math.floor(a + rnd()*(b-a+1));
+
+const FIRST_M = ['Hafizh','Zaid','Umar','Salman','Faris','Rayyan','Yusuf','Bilal','Hamzah','Thariq','Ammar','Khalid','Irsyad','Daffa','Rafif','Naufal','Mikail','Ibrahim','Ghani','Luthfi','Fathan','Haidar','Syauqi','Azzam'];
+const FIRST_F = ['Aisyah','Fathimah','Khadijah','Maryam','Hafshah','Zahra','Nailah','Shafiyah','Ruqayyah','Asma','Sumayyah','Hanin','Alya','Nadhifa','Raudhah','Syifa','Kamila','Humaira','Balqis','Zulfa','Rania','Afifah','Mumtaz','Qanita'];
+const LAST = ['Abdurrahman','Al Fatih','Prasetyo','Ramadhan','Wijaya','Hidayat','Nugraha','Setiawan','Maulana','Firdaus','Halim','Saputra','Kurniawan','Rasyid','Siregar','Nasution','Pratama','Hakim','Mahendra','Syahputra','Anwar','Fadhil','Mustofa','Lubis'];
+
+const SUBJECTS = [
+  {k:'quran', n:'Al-Qur’an & Tahfizh', g:'diniyah'},
+  {k:'arab',  n:'Bahasa Arab', g:'diniyah'},
+  {k:'aqidah',n:'Aqidah Akhlak', g:'diniyah'},
+  {k:'fiqih', n:'Fiqih', g:'diniyah'},
+  {k:'mtk',   n:'Matematika', g:'umum'},
+  {k:'bindo', n:'Bahasa Indonesia', g:'umum'},
+  {k:'ipas',  n:'IPAS', g:'umum'},
+  {k:'bing',  n:'Bahasa Inggris', g:'umum'},
+  {k:'pjok',  n:'PJOK', g:'umum'},
+  {k:'seni',  n:'Seni Budaya', g:'umum'},
+];
+const GRADES = [1,2,3,4,5,6];
+const CLASSES = GRADES.map(g => ({id:`${g}A`, grade:g, wali: ['Ustadzah Nurul','Ustadz Rizal','Ustadzah Dewi','Ustadz Fauzan','Ustadzah Latifah','Ustadz Hasan'][g-1], jumlah:0}));
+
+const STUDENTS = [];
+let nis = 2026001;
+CLASSES.forEach(c => {
+  const n = 8;
+  for (let i=0;i<n;i++){
+    const female = rnd() < .5;
+    const name = `${pick(female?FIRST_F:FIRST_M)} ${pick(LAST)}`;
+    const base = between(70,92);
+    const scores = {}; SUBJECTS.forEach(s => { scores[s.k] = Math.min(100, Math.max(60, base + between(-8,8))); });
+    STUDENTS.push({ id:'S'+nis++, nis:String(nis-1), name, female, cls:c.id, grade:c.grade, scores,
+      hafalan: c.grade<=2 ? between(2,9) : between(8,25),   // halaman/juz dibuat sederhana: jumlah surah/juz
+      sikap: pick(['Sangat Baik','Baik','Baik','Sangat Baik']) });
+  }
+  c.jumlah = n;
+});
+// Dua anak milik walimurid Oemar (nama dibuat tetap)
+STUDENTS[3*8+0] = Object.assign(STUDENTS[3*8+0], {name:'Hafizh Abdurrahman', female:false, hafalan:17, sikap:'Sangat Baik'});
+STUDENTS[0*8+2] = Object.assign(STUDENTS[0*8+2], {name:'Aisyah Abdurrahman', female:true, hafalan:6, sikap:'Baik'});
+const OEMAR_KIDS = [STUDENTS[24].id, STUDENTS[2].id];
+
+const USERS = {
+  oemar:  {name:'Oemar', role:'walimurid', label:'Walimurid', kids:OEMAR_KIDS},
+  fauzan: {name:'Ust. Fauzan', role:'guru', label:'Wali Kelas 4A', cls:'4A'},
+  admin:  {name:'Tata Usaha', role:'admin', label:'Administrator'},
+};
+
+// Kalender akademik — grade: 0 = semua kelas
+let EVENTS = [
+  {d:'2026-11-02', t:'Pekan Muroja’ah hafalan', type:'event', grade:0},
+  {d:'2026-11-06', t:'Kajian walimurid (Jumat sore)', type:'meet', grade:0},
+  {d:'2026-11-10', t:'Outing kelas 1 ke Kebun Edukasi', type:'event', grade:1},
+  {d:'2026-11-13', t:'Pemeriksaan kesehatan & gigi', type:'event', grade:0},
+  {d:'2026-11-18', t:'Rapat walimurid kelas 4', type:'meet', grade:4},
+  {d:'2026-11-20', t:'Lomba Hafalan antar kelas', type:'event', grade:0},
+  {d:'2026-11-25', t:'Hari Guru Nasional', type:'event', grade:0},
+  {d:'2026-11-27', t:'Munaqasyah tahfizh kelas 4–6', type:'exam', grade:4},
+  {d:'2026-11-27', t:'Munaqasyah tahfizh kelas 4–6', type:'exam', grade:5},
+  {d:'2026-11-27', t:'Munaqasyah tahfizh kelas 4–6', type:'exam', grade:6},
+  {d:'2026-12-04', t:'Market Day kelas 4', type:'event', grade:4},
+  {d:'2026-12-07', t:'PAS hari 1: Al-Qur’an, B. Arab', type:'exam', grade:0},
+  {d:'2026-12-08', t:'PAS hari 2: Matematika, Aqidah', type:'exam', grade:0},
+  {d:'2026-12-09', t:'PAS hari 3: B. Indonesia, Fiqih', type:'exam', grade:0},
+  {d:'2026-12-10', t:'PAS hari 4: IPAS, B. Inggris', type:'exam', grade:0},
+  {d:'2026-12-11', t:'PAS hari 5: PJOK, Seni', type:'exam', grade:0},
+  {d:'2026-12-14', t:'Remedial & pengayaan', type:'event', grade:0},
+  {d:'2026-12-16', t:'Class meeting', type:'event', grade:0},
+  {d:'2026-12-18', t:'Pembagian rapor (ambil oleh walimurid)', type:'meet', grade:0},
+  {d:'2026-12-21', t:'Libur semester ganjil s.d. 3 Jan', type:'holiday', grade:0},
+  {d:'2027-01-04', t:'Masuk semester genap', type:'event', grade:0},
+];
+
+let ANNOUNCEMENTS = [
+  {d:'2026-11-28', t:'Jadwal PAS Semester Ganjil', b:'PAS dilaksanakan 7–11 Desember 2026 pukul 07.30–10.00. Siswa membawa alat tulis sendiri, kartu peserta dibagikan wali kelas tanggal 4 Desember.', grade:0, by:'Tata Usaha', level:'urgent'},
+  {d:'2026-11-26', t:'Market Day kelas 4: daftar kelompok', b:'Setiap kelompok membawa produk dagangan dengan modal maksimal Rp50.000. Orang tua dipersilakan hadir mulai pukul 09.00.', grade:4, by:'Ust. Fauzan', level:'info'},
+  {d:'2026-11-24', t:'Seragam olahraga baru kelas 1', b:'Pengukuran seragam PJOK dilakukan Rabu, 3 Desember di kelas masing-masing. Pembayaran menyusul lewat tagihan portal.', grade:1, by:'Tata Usaha', level:'info'},
+  {d:'2026-11-21', t:'Hasil Lomba Hafalan antar kelas', b:'Juara umum kelas 5A. Alhamdulillah seluruh peserta menuntaskan target hafalan. Piagam dibagikan Senin pagi saat apel.', grade:0, by:'Bagian Tahfizh', level:'good'},
+];
+
+// Presensi November 2026 per siswa
+const ATT = {};
+STUDENTS.forEach(s => {
+  const m = {};
+  for (let d=1; d<=30; d++){
+    const dt = new Date(2026,10,d); const w = dt.getDay();
+    if (w===0||w===6) continue;
+    const r = rnd(); m[d] = r<.93?'H': r<.965?'S': r<.99?'I':'A';
+  }
+  ATT[s.id] = m;
+});
+// Anak Oemar dibuat realistis: Hafizh izin 18 Nov (rapat), Aisyah sakit 2 hari
+ATT[STUDENTS[24].id] = Object.fromEntries(Object.keys(ATT[STUDENTS[24].id]).map(d=>[d,'H'])); ATT[STUDENTS[24].id][12]='I';
+ATT[STUDENTS[2].id] = Object.fromEntries(Object.keys(ATT[STUDENTS[2].id]).map(d=>[d,'H'])); ATT[STUDENTS[2].id][4]='S'; ATT[STUDENTS[2].id][5]='S';
+
+const BILLS = {
+  [STUDENTS[24].id]: [{t:'SPP Desember 2026', a:650000, due:'2026-12-10', paid:false},{t:'SPP November 2026', a:650000, due:'2026-11-10', paid:true},{t:'Buku paket semester ganjil', a:420000, due:'2026-08-15', paid:true}],
+  [STUDENTS[2].id]:  [{t:'SPP Desember 2026', a:600000, due:'2026-12-10', paid:false},{t:'Seragam PJOK', a:185000, due:'2026-12-15', paid:false},{t:'SPP November 2026', a:600000, due:'2026-11-10', paid:true}],
+};
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+
+const ACTIVITIES = [
+  {t:'Munaqasyah Tahfizh', d:'27 Nov 2026', s:'selesai', grade:'Kelas 4–6', desc:'Ujian hafalan di hadapan penguji. Hafizh lulus juz 30 dan separuh juz 29 dengan predikat mumtaz.'},
+  {t:'Lomba Hafalan antar Kelas', d:'20 Nov 2026', s:'selesai', grade:'Semua kelas', desc:'Lomba hafalan surah pilihan. Juara umum 5A, kelas 1A juara kategori pemula.'},
+  {t:'Outing Kebun Edukasi', d:'10 Nov 2026', s:'selesai', grade:'Kelas 1', desc:'Belajar mengenal tanaman dan hewan ternak. Dokumentasi 48 foto diunggah wali kelas.'},
+  {t:'Market Day', d:'4 Des 2026', s:'akan datang', grade:'Kelas 4', desc:'Praktik jual beli yang jujur. Siswa belajar menimbang, menghitung kembalian, dan adab berdagang.'},
+  {t:'Class Meeting', d:'16 Des 2026', s:'akan datang', grade:'Semua kelas', desc:'Pertandingan futsal, lomba kaligrafi, dan cerdas cermat antar kelas setelah PAS.'},
+  {t:'Pembagian Rapor', d:'18 Des 2026', s:'akan datang', grade:'Semua kelas', desc:'Walimurid mengambil rapor langsung dari wali kelas, sekaligus konsultasi perkembangan anak.'},
+];
+
+/* ======================= UTIL ======================= */
+const $ = s => document.querySelector(s);
+const avg = o => { const v = Object.values(o); return v.reduce((a,b)=>a+b,0)/v.length; };
+const pred = n => n>=90?'A': n>=80?'B': n>=70?'C':'D';
+const predLabel = n => n>=90?'Sangat Baik': n>=80?'Baik': n>=70?'Cukup':'Perlu Bimbingan';
+const initials = n => n.split(' ').slice(0,2).map(w=>w[0]).join('');
+const attSummary = id => { const c={H:0,S:0,I:0,A:0}; Object.values(ATT[id]).forEach(v=>c[v]++); const t=c.H+c.S+c.I+c.A; return {...c,t,pct:Math.round(c.H/t*100)}; };
+const upcoming = (grade, n=4) => EVENTS.filter(e => (e.grade===0||e.grade===grade) && new Date(e.d) >= TODAY).sort((a,b)=>a.d.localeCompare(b.d)).filter((e,i,a)=>a.findIndex(x=>x.d===e.d&&x.t===e.t)===i).slice(0,n);
+const annFor = grades => ANNOUNCEMENTS.filter(a => a.grade===0 || grades.includes(a.grade)).sort((a,b)=>b.d.localeCompare(a.d));
+const dBadge = iso => { const d=new Date(iso); return `<div class="date-badge"><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()].slice(0,3)}</span></div>`; };
+let toastT; const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2200); };
+const subjDesc = (s,n) => {
+  const q = {quran:'membaca Al-Qur’an dengan tajwid', arab:'memahami kosakata dan kalimat sederhana', aqidah:'menerapkan akhlak kepada Allah, orang tua, dan teman', fiqih:'mempraktikkan thaharah dan shalat', mtk:'menyelesaikan operasi hitung dan pemecahan masalah', bindo:'memahami bacaan dan menulis paragraf', ipas:'mengamati dan menjelaskan gejala alam serta lingkungan sosial', bing:'memahami kosakata dan percakapan sederhana', pjok:'melakukan gerak dasar dan permainan', seni:'berkarya seni rupa dan musik'}[s.k];
+  return n>=90?`Sangat baik dalam ${q}; mampu menjadi teladan bagi teman.` : n>=80?`Baik dalam ${q}; perlu sedikit penguatan pada bagian tertentu.` : n>=70?`Cukup dalam ${q}; perlu latihan rutin di rumah.` : `Perlu bimbingan dalam ${q}; mohon pendampingan orang tua.`;
+};
+
+/* ======================= ICONS ======================= */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg>',
+  rapor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 13h8M8 17h8M8 9h4"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  act:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg>',
+  att:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  ann:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>',
+  bill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20M6 14h4"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5a5 5 0 0 1 6 5"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+};
+
+/* ======================= STATE & ROUTER ======================= */
+let user = null, page = 'home', activeKid = null, calMonth = new Date(2026,11,1), guruSubj = 'mtk', calGradeFilter = null;
+
+const NAVS = {
+  walimurid: [['home','Beranda',I.home],['rapor','Rapor',I.rapor],['kalender','Kalender',I.cal],['kegiatan','Kegiatan',I.act],['presensi','Presensi',I.att],['pengumuman','Pengumuman',I.ann],['tagihan','Tagihan',I.bill]],
+  guru:      [['home','Kelas Saya',I.users],['nilai','Input Nilai',I.edit],['presensi','Presensi',I.att],['kalender','Kalender',I.cal],['pengumuman','Pengumuman',I.ann]],
+  admin:     [['home','Ringkasan',I.home],['siswa','Data Siswa',I.users],['kalender','Kalender',I.cal],['pengumuman','Pengumuman',I.ann]],
+};
+const TITLES = {home:'Beranda',rapor:'Rapor Digital',kalender:'Kalender Akademik',kegiatan:'Kegiatan Sekolah',presensi:'Presensi',pengumuman:'Pengumuman',tagihan:'Tagihan & Pembayaran',nilai:'Input Nilai',siswa:'Data Siswa'};
+
+function login(u){
+  user = USERS[u]; if(!user) return false;
+  page='home'; activeKid = user.kids ? user.kids[0] : null; calGradeFilter=null;
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#avSide').textContent = initials(user.name); $('#nameSide').textContent = user.name; $('#roleSide').textContent = user.label;
+  $('#todayLabel').textContent = fmtS(TODAY)+' 2026';
+  renderNav(); render(); return true;
+}
+function logout(){ user=null; $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#p').value=''; }
+function renderNav(){
+  const items = NAVS[user.role];
+  const html = items.map(([k,l,ic]) => `<button data-p="${k}" class="${k===page?'active':''}">${ic}<span>${l}</span></button>`).join('');
+  $('#nav').innerHTML = html; $('#tabbar').innerHTML = html;
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { page=b.dataset.p; renderNav(); render(); $('.main').scrollTo?.(0,0); });
+}
+function render(){
+  const navItem = NAVS[user.role].find(n=>n[0]===page);
+  $('#pageTitle').textContent = navItem ? navItem[1] : TITLES[page];
+  $('#crumb').textContent = `${user.label} · ${fmt(TODAY)}`;
+  const fn = {walimurid:PARENT, guru:GURU, admin:ADMIN}[user.role][page];
+  $('#content').innerHTML = fn ? fn() : '<div class="card">Halaman belum tersedia.</div>';
+  bindCommon();
+}
+function bindCommon(){
+  document.querySelectorAll('#content [data-p]').forEach(b => b.onclick = () => { page=b.dataset.p; renderNav(); render(); $('.main').scrollTo?.(0,0); });
+  document.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => { activeKid=b.dataset.kid; render(); });
+  document.querySelectorAll('[data-cal]').forEach(b => b.onclick = () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth()+Number(b.dataset.cal), 1); render(); });
+  document.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => { calGradeFilter = b.dataset.gf==='all'?null:Number(b.dataset.gf); render(); });
+  document.querySelectorAll('[data-subj]').forEach(b => b.onclick = () => { guruSubj=b.dataset.subj; render(); });
+  document.querySelectorAll('[data-score]').forEach(inp => inp.onchange = () => { const v=Math.max(0,Math.min(100,Number(inp.value)||0)); STUDENTS.find(s=>s.id===inp.dataset.score).scores[guruSubj]=v; inp.value=v; toast('Nilai tersimpan (demo, hanya di sesi ini)'); render(); });
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copy).then(()=>toast('Ringkasan rapor disalin')).catch(()=>toast('Salin tidak diizinkan di tampilan ini')); });
+  const f = $('#annForm'); if (f) f.onsubmit = e => { e.preventDefault(); const t=$('#annT').value.trim(), b=$('#annB').value.trim(); if(!t||!b) return; ANNOUNCEMENTS.unshift({d:'2026-11-30',t,b,grade:user.role==='guru'?4:Number($('#annG')?.value||0),by:user.name,level:$('#annL')?.value||'info'}); toast('Pengumuman terkirim ke walimurid'); render(); };
+  const ef = $('#evForm'); if (ef) ef.onsubmit = e => { e.preventDefault(); const t=$('#evT').value.trim(), d=$('#evD').value; if(!t||!d) return; EVENTS.push({d,t,type:$('#evType').value,grade:Number($('#evG').value)}); calMonth=new Date(d.slice(0,4),Number(d.slice(5,7))-1,1); toast('Agenda ditambahkan ke kalender'); render(); };
+  document.querySelectorAll('[data-pay]').forEach(b => b.onclick = () => { toast('Pembayaran dialihkan ke gerbang pembayaran (demo)'); });
+}
+
+/* ======================= KOMPONEN BERSAMA ======================= */
+function kidSwitch(){
+  return `<div class="child-switch">${user.kids.map(id=>{const s=STUDENTS.find(x=>x.id===id);return `<button class="child-btn ${id===activeKid?'active':''}" data-kid="${id}"><span class="avatar">${initials(s.name)}</span><span>${s.name.split(' ')[0]} <span class="muted small">· ${s.cls}</span></span></button>`;}).join('')}</div>`;
+}
+function calendar(gradeFilter, allowGradeChips){
+  const y=calMonth.getFullYear(), m=calMonth.getMonth();
+  const first=new Date(y,m,1), start=first.getDay(); const days=new Date(y,m+1,0).getDate();
+  const cells=[]; for(let i=0;i<start;i++) cells.push(null); for(let d=1;d<=days;d++) cells.push(d); while(cells.length%7) cells.push(null);
+  const evs = EVENTS.filter(e => { const dd=new Date(e.d); return dd.getFullYear()===y && dd.getMonth()===m && (e.grade===0 || gradeFilter==null || gradeFilter.includes(e.grade)); });
+  const dedupe = a => a.filter((e,i,arr)=>arr.findIndex(x=>x.t===e.t)===i);
+  const grid = cells.map((d,i)=>{ if(d==null) return `<div class="d out"></div>`; const dt=new Date(y,m,d); const list=dedupe(evs.filter(e=>new Date(e.d).getDate()===d)); const isT = dt.toDateString()===TODAY.toDateString();
+    return `<div class="d ${dt.getDay()===0?'sun':''} ${isT?'today':''}"><span class="n">${d}</span>${list.map(e=>`<span class="ev ${e.type}" title="${e.t}">${e.t}</span>`).join('')}</div>`; }).join('');
+  const chips = allowGradeChips ? `<div class="chips" style="margin-bottom:12px"><button class="chip ${calGradeFilter==null?'active':''}" data-gf="all">Semua kelas</button>${GRADES.map(g=>`<button class="chip ${calGradeFilter===g?'active':''}" data-gf="${g}">Kelas ${g}</button>`).join('')}</div>` : '';
+  const listAll = dedupe(evs).sort((a,b)=>a.d.localeCompare(b.d));
+  return `<div class="card"><div class="card-h"><h2>${MONTHS[m]} ${y}</h2><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-cal="-1">‹ Sebelumnya</button><button class="btn btn-ghost btn-sm" data-cal="1">Berikutnya ›</button></div></div>${chips}
+    <div class="cal">${DOW.map(d=>`<div class="dow">${d.slice(0,3)}</div>`).join('')}${grid}</div>
+    <div class="legend" style="margin-top:10px"><span><i style="background:var(--brand)"></i>Agenda kelas</span><span><i style="background:var(--gold)"></i>Kegiatan</span><span><i style="background:var(--bad)"></i>Ujian</span><span><i style="background:var(--info)"></i>Pertemuan walimurid</span><span><i style="background:var(--warn)"></i>Libur</span></div></div>
+    <div class="card"><div class="card-h"><h3>Daftar agenda bulan ini</h3><span class="pill">${listAll.length} agenda</span></div><div class="list">${listAll.length?listAll.map(e=>`<div class="item">${dBadge(e.d)}<div><h4>${e.t}</h4><p class="small muted">${fmtS(new Date(e.d))} · ${e.grade===0?'Semua kelas':'Kelas '+e.grade}</p></div></div>`).join(''):'<p class="muted">Tidak ada agenda.</p>'}</div></div>`;
+}
+function attendanceGrid(id, label){
+  const a = attSummary(id); const first=new Date(2026,10,1).getDay();
+  const cells=[]; for(let i=0;i<first;i++) cells.push('<div class="c off"></div>');
+  for(let d=1; d<=30; d++){ const w=new Date(2026,10,d).getDay(); const v=ATT[id][d]; cells.push(`<div class="c ${v||'off'}" title="${d} Nov: ${{H:'Hadir',S:'Sakit',I:'Izin',A:'Alpa'}[v]||'Libur'}">${d}</div>`); }
+  return `<div class="card"><div class="card-h"><div><h3>${label}</h3><p class="small muted">November 2026 · ${a.t} hari efektif</p></div><span class="pill ${a.pct>=95?'good':a.pct>=85?'warn':'bad'}">${a.pct}% hadir</span></div>
+    <div class="grid g4" style="margin-bottom:14px">${[['Hadir',a.H,'good'],['Sakit',a.S,'warn'],['Izin',a.I,'info'],['Alpa',a.A,'bad']].map(([l,v,c])=>`<div class="tile"><span class="v num" style="color:var(--${c})">${v}</span><span class="l">${l}</span></div>`).join('')}</div>
+    <div class="att">${DOW.map(d=>`<div class="dow small muted" style="text-align:center;font-size:11px;font-weight:600">${d.slice(0,3)}</div>`).join('')}${cells.join('')}</div></div>`;
+}
+function announcements(list, canPost){
+  const form = canPost ? `<form class="card" id="annForm"><div class="card-h"><h3>Kirim pengumuman baru</h3><span class="pill brand">${user.role==='guru'?'Ke walimurid kelas 4':'Ke walimurid'}</span></div><div class="grid" style="gap:10px"><input id="annT" placeholder="Judul pengumuman" required>${user.role==='admin'?`<div class="grid g2"><select id="annG"><option value="0">Semua kelas</option>${GRADES.map(g=>`<option value="${g}">Kelas ${g}</option>`).join('')}</select><select id="annL"><option value="info">Informasi</option><option value="urgent">Penting</option><option value="good">Kabar baik</option></select></div>`:''}<textarea id="annB" rows="3" placeholder="Isi pengumuman" required></textarea><button class="btn btn-primary" type="submit">Kirim ke walimurid</button></div></form>` : '';
+  return form + `<div class="list">${list.map(a=>`<div class="card stripe ${a.level}"><div class="card-h" style="margin-bottom:6px"><h3>${a.t}</h3><span class="pill ${a.grade===0?'':'brand'}">${a.grade===0?'Semua kelas':'Kelas '+a.grade}</span></div><p>${a.b}</p><p class="small muted" style="margin-top:8px">${fmt(new Date(a.d))} · ${a.by}</p></div>`).join('')}</div>`;
+}
+
+/* ======================= WALIMURID ======================= */
+const PARENT = {
+  home(){
+    const s = STUDENTS.find(x=>x.id===activeKid); const a=attSummary(s.id); const av=avg(s.scores); const ups=upcoming(s.grade,4); const anns=annFor([s.grade]).slice(0,3);
+    const unpaid = BILLS[s.id].filter(b=>!b.paid).reduce((t,b)=>t+b.a,0);
+    return `${kidSwitch()}
+    <div class="card" style="background:linear-gradient(135deg,var(--navy),var(--brand));color:#fff;border:0">
+      <div class="rapor-head"><div><p class="small" style="opacity:.8">Assalamu'alaikum, ${user.name}</p><h2 style="color:#fff;font-size:24px;margin-top:4px">${s.name}</h2><p style="opacity:.9">Kelas ${s.cls} · NIS ${s.nis} · Wali kelas ${CLASSES.find(c=>c.id===s.cls).wali}</p></div>
+      <div style="text-align:right"><div class="grade-big">${av.toFixed(1)}</div><p class="small" style="opacity:.85">rata-rata nilai sementara</p></div></div></div>
+    <div class="grid g4">
+      <div class="card tile"><span class="v num" style="color:var(--${a.pct>=95?'good':'warn'})">${a.pct}%</span><span class="l">Kehadiran Nov</span></div>
+      <div class="card tile"><span class="v num">${s.hafalan}</span><span class="l">${s.grade<=2?'Surah dihafal':'Surah juz 30 & 29 tuntas'}</span></div>
+      <div class="card tile"><span class="v">${pred(av)}</span><span class="l">Predikat sementara</span></div>
+      <div class="card tile"><span class="v num" style="color:var(--${unpaid?'warn':'good'});font-size:20px">${unpaid?rp(unpaid):'Lunas'}</span><span class="l">Tagihan aktif</span></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><div class="card-h"><h3>Agenda terdekat kelas ${s.grade}</h3><button class="btn btn-ghost btn-sm" data-p="kalender">Lihat kalender</button></div><div class="list">${ups.map(e=>`<div class="item">${dBadge(e.d)}<div><h4>${e.t}</h4><p class="small muted">${fmtS(new Date(e.d))} · ${e.grade===0?'Semua kelas':'Kelas '+e.grade}</p></div></div>`).join('')}</div></div>
+      <div class="card"><div class="card-h"><h3>Pengumuman</h3><button class="btn btn-ghost btn-sm" data-p="pengumuman">Semua</button></div><div class="list">${anns.map(a=>`<div class="item stripe ${a.level}" style="border-left-width:4px"><div><h4>${a.t}</h4><p class="small muted">${fmt(new Date(a.d))} · ${a.by}</p></div></div>`).join('')}</div></div>
+    </div>
+    <div class="card"><div class="card-h"><h3>Perkembangan per mata pelajaran</h3><span class="pill">Semester ganjil, nilai sementara</span></div><div class="grid" style="gap:8px">${SUBJECTS.map(sb=>`<div class="progress-row"><span>${sb.n}</span><div class="bar"><i style="width:${s.scores[sb.k]}%"></i></div><b class="num" style="text-align:right">${s.scores[sb.k]}</b></div>`).join('')}</div></div>`;
+  },
+  rapor(){
+    const s = STUDENTS.find(x=>x.id===activeKid); const av=avg(s.scores); const a=attSummary(s.id); const cls=CLASSES.find(c=>c.id===s.cls);
+    const din = SUBJECTS.filter(x=>x.g==='diniyah'), um = SUBJECTS.filter(x=>x.g==='umum');
+    const row = sb => `<tr><td>${sb.n}</td><td class="r num"><b>${s.scores[sb.k]}</b></td><td class="r">${pred(s.scores[sb.k])}</td><td class="small muted">${subjDesc(sb,s.scores[sb.k])}</td></tr>`;
+    const summary = `RAPOR SEMENTARA ${s.name} (${s.cls}) NIS Nabawi Islamic School, Semester Ganjil 2026/2027. Rata-rata ${av.toFixed(1)} (${predLabel(av)}). Kehadiran ${a.pct}%. ${SUBJECTS.map(sb=>sb.n+': '+s.scores[sb.k]).join(', ')}.`;
+    return `${kidSwitch()}
+    <div class="card"><div class="rapor-head"><div><p class="small muted">Laporan Hasil Belajar · Semester Ganjil TA 2026/2027</p><h2>${s.name}</h2><p class="muted">NIS ${s.nis} · Kelas ${s.cls} · Wali kelas ${cls.wali}</p><div class="chips" style="margin-top:10px"><span class="pill brand">Nilai sementara, PAS 7–11 Des</span><span class="pill ${a.pct>=95?'good':'warn'}">Hadir ${a.H}, Sakit ${a.S}, Izin ${a.I}, Alpa ${a.A}</span></div></div>
+      <div style="text-align:right"><div class="grade-big" style="color:var(--navy)">${av.toFixed(1)}</div><p class="small muted">${predLabel(av)} · Predikat ${pred(av)}</p><button class="btn btn-ghost btn-sm" style="margin-top:8px" data-copy="${summary.replace(/"/g,'&quot;')}">Salin ringkasan</button></div></div></div>
+    <div class="card"><h3 style="margin-bottom:8px">A. Pendidikan Diniyah</h3><div class="table-wrap"><table><thead><tr><th>Mata pelajaran</th><th class="r">Nilai</th><th class="r">Pred.</th><th>Capaian kompetensi</th></tr></thead><tbody>${din.map(row).join('')}</tbody></table></div></div>
+    <div class="card"><h3 style="margin-bottom:8px">B. Pendidikan Umum</h3><div class="table-wrap"><table><thead><tr><th>Mata pelajaran</th><th class="r">Nilai</th><th class="r">Pred.</th><th>Capaian kompetensi</th></tr></thead><tbody>${um.map(row).join('')}</tbody></table></div></div>
+    <div class="grid g2">
+      <div class="card"><h3 style="margin-bottom:10px">C. Tahfizh & Sikap</h3><div class="table-wrap"><table><tbody><tr><td>Hafalan tuntas</td><td class="r"><b>${s.hafalan} surah</b></td></tr><tr><td>Target semester</td><td class="r">${s.grade<=2?'10 surah (An-Nas s.d. Al-Fil)':'Juz 30 + separuh juz 29'}</td></tr><tr><td>Kelancaran & tajwid</td><td class="r"><span class="pill good">Mumtaz</span></td></tr><tr><td>Sikap spiritual</td><td class="r">${s.sikap}</td></tr><tr><td>Sikap sosial</td><td class="r">${s.sikap}</td></tr></tbody></table></div></div>
+      <div class="card"><h3 style="margin-bottom:10px">D. Catatan wali kelas</h3><p style="font-family:var(--display);font-style:italic;font-size:15px">“${s.name.split(' ')[0]} ${s.female?'ananda yang':'ananda yang'} tekun dan santun. Pertahankan muroja’ah harian di rumah${av<80?', dan mohon dampingi latihan hitung serta membaca agar nilai umum meningkat':''}. Semoga Allah mudahkan.”</p><p class="small muted" style="margin-top:10px">${cls.wali} · Wali kelas ${s.cls}</p><p class="small muted">Rapor resmi (PDF bertanda tangan) tersedia setelah pembagian rapor 18 Desember 2026.</p></div>
+    </div>`;
+  },
+  kalender(){ const grades = user.kids.map(id=>STUDENTS.find(s=>s.id===id).grade); return `<div class="card" style="padding:12px 16px"><p class="small"><b>Tampilan untuk kelas ${grades.join(' & ')}.</b> Agenda kelas lain tidak ditampilkan, agenda sekolah untuk semua kelas tetap tampil.</p></div>` + calendar(grades,false); },
+  kegiatan(){
+    const grades = user.kids.map(id=>STUDENTS.find(s=>s.id===id).grade);
+    const list = ACTIVITIES.filter(a => a.grade==='Semua kelas' || grades.some(g=>a.grade.includes(String(g))) || (a.grade==='Kelas 4–6' && grades.some(g=>g>=4)));
+    return `<div class="grid g2">${list.map(a=>`<div class="card"><div class="card-h" style="margin-bottom:6px"><h3>${a.t}</h3><span class="pill ${a.s==='selesai'?'good':'gold'}">${a.s}</span></div><p class="small muted" style="margin-bottom:8px">${a.d} · ${a.grade}</p><p>${a.desc}</p></div>`).join('')}</div>`;
+  },
+  presensi(){ const s=STUDENTS.find(x=>x.id===activeKid); return kidSwitch() + attendanceGrid(s.id, `Kehadiran ${s.name}`); },
+  pengumuman(){ return announcements(annFor(user.kids.map(id=>STUDENTS.find(s=>s.id===id).grade)), false); },
+  tagihan(){
+    return user.kids.map(id=>{ const s=STUDENTS.find(x=>x.id===id); const b=BILLS[id]; const unpaid=b.filter(x=>!x.paid);
+      return `<div class="card"><div class="card-h"><div><h3>${s.name} · ${s.cls}</h3><p class="small muted">${unpaid.length?`${unpaid.length} tagihan belum dibayar · total ${rp(unpaid.reduce((t,x)=>t+x.a,0))}`:'Semua tagihan lunas'}</p></div>${unpaid.length?`<button class="btn btn-primary btn-sm" data-pay>Bayar sekarang</button>`:''}</div>
+      <div class="table-wrap"><table><thead><tr><th>Tagihan</th><th>Jatuh tempo</th><th class="r">Jumlah</th><th class="r">Status</th></tr></thead><tbody>${b.map(x=>`<tr><td>${x.t}</td><td class="num">${fmt(new Date(x.due))}</td><td class="r num">${rp(x.a)}</td><td class="r"><span class="pill ${x.paid?'good':(new Date(x.due)<TODAY?'bad':'warn')}">${x.paid?'Lunas':(new Date(x.due)<TODAY?'Terlambat':'Belum bayar')}</span></td></tr>`).join('')}</tbody></table></div></div>`; }).join('');
+  },
+};
+
+/* ======================= GURU ======================= */
+const GURU = {
+  home(){
+    const kids = STUDENTS.filter(s=>s.cls===user.cls); const cavg = kids.reduce((t,s)=>t+avg(s.scores),0)/kids.length; const att = kids.map(s=>attSummary(s.id)); const catt = Math.round(att.reduce((t,a)=>t+a.pct,0)/att.length);
+    const todayAbsent = kids.filter(s=>ATT[s.id][27] && ATT[s.id][27]!=='H');
+    return `<div class="grid g4"><div class="card tile"><span class="v num">${kids.length}</span><span class="l">Siswa kelas ${user.cls}</span></div><div class="card tile"><span class="v num">${cavg.toFixed(1)}</span><span class="l">Rata-rata kelas</span></div><div class="card tile"><span class="v num" style="color:var(--good)">${catt}%</span><span class="l">Kehadiran Nov</span></div><div class="card tile"><span class="v num">${kids.filter(s=>avg(s.scores)<75).length}</span><span class="l">Perlu perhatian</span></div></div>
+    <div class="card"><div class="card-h"><h3>Daftar siswa ${user.cls}</h3><span class="pill brand">Wali kelas: ${user.name}</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Nama</th><th>NIS</th><th class="r">Rata-rata</th><th class="r">Hadir</th><th class="r">Hafalan</th><th>Status</th></tr></thead><tbody>${kids.map((s,i)=>{const a=avg(s.scores),at=attSummary(s.id);return `<tr><td class="muted">${i+1}</td><td><b>${s.name}</b></td><td class="num muted">${s.nis}</td><td class="r num"><b>${a.toFixed(1)}</b></td><td class="r num">${at.pct}%</td><td class="r num">${s.hafalan} surah</td><td><span class="pill ${a>=85?'good':a>=75?'':'warn'}">${a>=85?'Unggul':a>=75?'Stabil':'Perlu pendampingan'}</span></td></tr>`;}).join('')}</tbody></table></div></div>
+    <div class="grid g2"><div class="card"><h3 style="margin-bottom:10px">Agenda kelas 4 terdekat</h3><div class="list">${upcoming(4,4).map(e=>`<div class="item">${dBadge(e.d)}<div><h4>${e.t}</h4><p class="small muted">${fmtS(new Date(e.d))}</p></div></div>`).join('')}</div></div>
+    <div class="card"><h3 style="margin-bottom:10px">Tidak hadir pada 27 Nov (Munaqasyah)</h3>${todayAbsent.length?`<div class="list">${todayAbsent.map(s=>`<div class="item"><div class="avatar">${initials(s.name)}</div><div><h4>${s.name}</h4><p class="small muted">${{S:'Sakit',I:'Izin',A:'Tanpa keterangan'}[ATT[s.id][27]]}</p></div></div>`).join('')}</div>`:'<p class="muted">Seluruh siswa hadir.</p>'}</div></div>`;
+  },
+  nilai(){
+    const kids = STUDENTS.filter(s=>s.cls===user.cls); const sb = SUBJECTS.find(x=>x.k===guruSubj);
+    return `<div class="card"><div class="card-h"><h3>Pilih mata pelajaran</h3><span class="pill">Kelas ${user.cls} · Semester ganjil</span></div><div class="chips">${SUBJECTS.map(x=>`<button class="chip ${x.k===guruSubj?'active':''}" data-subj="${x.k}">${x.n}</button>`).join('')}</div></div>
+    <div class="card"><div class="card-h"><h3>${sb.n}</h3><span class="small muted">Ubah angka lalu tekan Enter atau klik di luar kotak. Walimurid langsung melihat nilai terbaru.</span></div><div class="table-wrap"><table><thead><tr><th>#</th><th>Nama siswa</th><th class="r">Nilai</th><th class="r">Pred.</th><th>Deskripsi otomatis</th></tr></thead><tbody>${kids.map((s,i)=>`<tr><td class="muted">${i+1}</td><td><b>${s.name}</b></td><td class="r"><input class="score-input num" type="number" min="0" max="100" value="${s.scores[guruSubj]}" data-score="${s.id}" aria-label="Nilai ${s.name}"></td><td class="r">${pred(s.scores[guruSubj])}</td><td class="small muted">${subjDesc(sb,s.scores[guruSubj])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  },
+  presensi(){ const kids=STUDENTS.filter(s=>s.cls===user.cls); return `<div class="card"><div class="card-h"><h3>Rekap kehadiran kelas ${user.cls} · November 2026</h3></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th class="r">Hadir</th><th class="r">Sakit</th><th class="r">Izin</th><th class="r">Alpa</th><th class="r">%</th></tr></thead><tbody>${kids.map(s=>{const a=attSummary(s.id);return `<tr><td><b>${s.name}</b></td><td class="r num">${a.H}</td><td class="r num">${a.S}</td><td class="r num">${a.I}</td><td class="r num">${a.A}</td><td class="r"><span class="pill ${a.pct>=95?'good':a.pct>=85?'warn':'bad'}">${a.pct}%</span></td></tr>`;}).join('')}</tbody></table></div></div>` + attendanceGrid(STUDENTS[24].id, 'Detail: Hafizh Abdurrahman'); },
+  kalender(){ return calendar([4], false); },
+  pengumuman(){ return announcements(annFor([4]), true); },
+};
+
+/* ======================= ADMIN ======================= */
+const ADMIN = {
+  home(){
+    const total = STUDENTS.length; const allAtt = STUDENTS.map(s=>attSummary(s.id)); const pct = Math.round(allAtt.reduce((t,a)=>t+a.pct,0)/allAtt.length);
+    const unpaidTotal = Object.values(BILLS).flat().filter(b=>!b.paid).reduce((t,b)=>t+b.a,0);
+    return `<div class="grid g4"><div class="card tile"><span class="v num">${total}</span><span class="l">Siswa aktif</span></div><div class="card tile"><span class="v num">${CLASSES.length}</span><span class="l">Rombel</span></div><div class="card tile"><span class="v num" style="color:var(--good)">${pct}%</span><span class="l">Kehadiran Nov</span></div><div class="card tile"><span class="v num" style="font-size:20px;color:var(--warn)">${rp(unpaidTotal)}</span><span class="l">Piutang SPP (sampel)</span></div></div>
+    <div class="card"><div class="card-h"><h3>Rombongan belajar</h3><span class="small muted">Data demo: 8 siswa per kelas</span></div><div class="table-wrap"><table><thead><tr><th>Kelas</th><th>Wali kelas</th><th class="r">Siswa</th><th class="r">Rata-rata</th><th class="r">Hadir Nov</th><th>Walimurid terdaftar</th></tr></thead><tbody>${CLASSES.map(c=>{const k=STUDENTS.filter(s=>s.cls===c.id);const a=k.reduce((t,s)=>t+avg(s.scores),0)/k.length;const at=Math.round(k.reduce((t,s)=>t+attSummary(s.id).pct,0)/k.length);return `<tr><td><b>${c.id}</b></td><td>${c.wali}</td><td class="r num">${k.length}</td><td class="r num">${a.toFixed(1)}</td><td class="r num">${at}%</td><td><div class="bar" style="max-width:140px"><i style="width:${c.grade===1||c.grade===4?100:between(60,95)}%"></i></div></td></tr>`;}).join('')}</tbody></table></div></div>
+    <div class="grid g2"><form class="card" id="evForm"><div class="card-h"><h3>Tambah agenda kalender</h3></div><div class="grid" style="gap:10px"><input id="evT" placeholder="Nama agenda" required><div class="grid g3"><input id="evD" type="date" value="2026-12-15" required><select id="evType"><option value="event">Kegiatan</option><option value="exam">Ujian</option><option value="meet">Pertemuan</option><option value="holiday">Libur</option></select><select id="evG"><option value="0">Semua kelas</option>${GRADES.map(g=>`<option value="${g}">Kelas ${g}</option>`).join('')}</select></div><button class="btn btn-primary" type="submit">Simpan ke kalender</button></div></form>
+    <div class="card"><h3 style="margin-bottom:10px">Pengumuman terbaru</h3><div class="list">${ANNOUNCEMENTS.slice(0,4).map(a=>`<div class="item stripe ${a.level}"><div><h4>${a.t}</h4><p class="small muted">${fmt(new Date(a.d))} · ${a.grade===0?'Semua kelas':'Kelas '+a.grade} · ${a.by}</p></div></div>`).join('')}</div></div></div>`;
+  },
+  siswa(){ return `<div class="card"><div class="card-h"><h3>Seluruh siswa</h3><span class="pill">${STUDENTS.length} siswa</span></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>JK</th><th class="r">Rata-rata</th><th class="r">Hadir</th><th>Walimurid</th></tr></thead><tbody>${STUDENTS.map(s=>`<tr><td class="num muted">${s.nis}</td><td><b>${s.name}</b></td><td>${s.cls}</td><td>${s.female?'P':'L'}</td><td class="r num">${avg(s.scores).toFixed(1)}</td><td class="r num">${attSummary(s.id).pct}%</td><td>${OEMAR_KIDS.includes(s.id)?'<span class="pill brand">Oemar</span>':'<span class="small muted">—</span>'}</td></tr>`).join('')}</tbody></table></div></div>`; },
+  kalender(){ return calendar(calGradeFilter==null?null:[calGradeFilter], true); },
+  pengumuman(){ return announcements(ANNOUNCEMENTS, true); },
+};
+
+/* ======================= BOOT ======================= */
+$('#loginForm').onsubmit = e => { e.preventDefault(); const ok = login($('#u').value.trim().toLowerCase()); $('#loginErr').classList.toggle('hidden', ok); };
+document.querySelectorAll('.acct').forEach(b => b.onclick = () => { $('#u').value=b.dataset.u; $('#p').value='demo1234'; $('#loginForm').requestSubmit(); });
+$('#logout1').onclick = logout; $('#logout2').onclick = logout;
+</script>
+</body>
+</html>
